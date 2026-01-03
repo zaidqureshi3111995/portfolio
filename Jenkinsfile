@@ -10,7 +10,7 @@ pipeline {
     environment { 
         REPO_URL      = 'https://github.com/zaidqureshi3111995/portfolio'
         SONARQUBE_ENV = 'SonarQube-Server' 
-        DOCKER_SERVER = 'ubuntu@ip-172-31-20-138' 
+        DOCKER_SERVER = 'ubuntu@ip-172-31-14-171' 
         SONAR_SCANNER_OPTS = "-Xmx512m" 
     } 
 
