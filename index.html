@@ -3,163 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zaid Qureshi | Portfolio</title>
-
+    <title>Zaid | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
     <style>
+        /* CSS VARIABLES FOR EASY COLORS */
+        :root {
+            --primary-color: #2563eb; /* Professional Blue */
+            --dark-color: #1e293b;
+            --light-bg: #f8fafc;
+            --text-color: #334155;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         body {
-            background-color: #f4f6f8;
-            color: #333;
+            background-color: var(--light-bg);
+            color: var(--text-color);
             line-height: 1.6;
         }
 
-        header {
-            background: #1f2937;
-            color: #fff;
-            padding: 30px 0;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 36px;
-        }
-
-        header p {
-            font-size: 18px;
-            margin-top: 8px;
-            color: #cbd5e1;
-        }
-
+        /* NAVIGATION */
         nav {
-            background: #111827;
-            padding: 10px;
-            text-align: center;
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
-        nav a {
-            color: #fff;
-            margin: 0 15px;
-            text-decoration: none;
-            font-weight: bold;
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
         }
 
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-        section {
-            padding: 40px 10%;
-        }
-
-        h2 {
-            margin-bottom: 20px;
-            color: #1f2937;
-        }
-
-        .card {
-            background: #fff;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-        }
-
-        ul {
+        nav ul {
+            display: flex;
             list-style: none;
         }
 
-        ul li {
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 400;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), 
+                        url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--dark-color);
             margin-bottom: 10px;
         }
 
-        footer {
-            background: #1f2937;
-            color: #cbd5e1;
-            text-align: center;
-            padding: 15px;
-            margin-top: 40px;
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 20px;
         }
 
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2rem;
+            color: var(--dark-color);
+        }
+
+        /* SKILLS GRID */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* CONTACT FORM */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* RESPONSIVE */
         @media (max-width: 768px) {
-            header h1 {
-                font-size: 28px;
-            }
-            section {
-                padding: 30px 5%;
-            }
+            .hero h1 { font-size: 2rem; }
+            nav ul { display: none; } /* Mobile menu can be added with JS */
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Zaid Qureshi</h1>
-        <p>Computer Science Student | Web & Cloud Enthusiast</p>
-    </header>
-
     <nav>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <div class="logo">ZAID.DEV</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
     </nav>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <div class="card">
-            <p>
-                I am a Computer Science student with interest in Web Development,
-                Cloud Computing, and Databases. I enjoy learning new technologies
-                and building practical projects.
-            </p>
-        </div>
+    <section class="hero" id="home">
+        <h1>Hi, I'm Zaid</h1>
+        <p>A passionate DevOps Engineer & Web Developer specializing in building automated pipelines and beautiful user interfaces.</p>
+        <a href="#contact" class="btn">Hire Me</a>
     </section>
 
     <section id="skills">
-        <h2>Skills</h2>
-        <div class="card">
-            <ul>
-                <li>HTML, CSS, JavaScript</li>
-                <li>SQL & Database Design</li>
-                <li>Git & GitHub</li>
-                <li>Cloud Basics (AWS)</li>
-                <li>Docker & CI/CD (Basic)</li>
-            </ul>
+        <h2 class="section-title">My Technical Skills</h2>
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3>Jenkins</h3>
+                <p>CI/CD Pipelines</p>
+            </div>
+            <div class="skill-card">
+                <h3>Docker</h3>
+                <p>Containerization</p>
+            </div>
+            <div class="skill-card">
+                <h3>HTML/CSS</h3>
+                <p>Web Design</p>
+            </div>
+            <div class="skill-card">
+                <h3>Git</h3>
+                <p>Version Control</p>
+            </div>
         </div>
     </section>
 
-    <section id="projects">
-        <h2>Projects</h2>
-
-        <div class="card">
-            <h3>Portfolio Website</h3>
-            <p>Personal responsive portfolio built using HTML and CSS.</p>
-        </div>
-
-        <div class="card">
-            <h3>Cloud Deployment Project</h3>
-            <p>Automated deployment using GitHub, Jenkins, Docker, and AWS EC2.</p>
-        </div>
-
-    </section>
-
-    <section id="contact">
-        <h2>Contact</h2>
-        <div class="card">
-            <p><strong>Email:</strong> zaid@example.com</p>
-            <p><strong>GitHub:</strong> github.com/zaidqureshi</p>
-            <p><strong>LinkedIn:</strong> linkedin.com/in/zaidqureshi</p>
+    <section id="contact" style="background-color: #eff6ff;">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-form">
+            <form action="#">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Your Name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Your Email">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="5" placeholder="Your Message"></textarea>
+                </div>
+                <button type="submit" class="btn" style="border: none; width: 100%; cursor: pointer;">Send Message</button>
+            </form>
         </div>
     </section>
 
     <footer>
-        <p>© 2026 Zaid Qureshi | All Rights Reserved</p>
+        <p>&copy; 2024 Zaid Portfolio. All Rights Reserved.</p>
     </footer>
 
 </body>
